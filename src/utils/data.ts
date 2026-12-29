@@ -590,3 +590,15 @@ export const setUserApiAllowShowUpdateAlert = async(id: string, enable: boolean)
   targetApi.allowShowUpdateAlert = enable
   await saveData(userApiPrefix, userApis)
 }
+
+const userApiOnlineListKey = storageDataPrefix.userApiOnlineList
+
+let userApiOnlineListSources: LX.UserApi.OnlineSourceInfo[]
+export const getUserApiOnlineListSources = async(): Promise<LX.UserApi.OnlineSourceInfo[]> => {
+  userApiOnlineListSources = await getData<LX.UserApi.OnlineSourceInfo[]>(userApiOnlineListKey) ?? []
+  return [...userApiOnlineListSources]
+}
+export const saveUserApiOnlineListSources = async(sources: LX.UserApi.OnlineSourceInfo[]) => {
+  userApiOnlineListSources = [...sources]
+  await saveData(userApiOnlineListKey, userApiOnlineListSources)
+}

@@ -72,6 +72,16 @@ declare global {
       'common.useSystemFileSelector': boolean
 
       /**
+       * 自定义源在线列表文件地址（纯文本，每行一个自定义源脚本地址）
+       */
+      'common.userApiOnlineListUrl': string
+
+      /**
+       * 每次打开软件时自动更新在线列表中的自定义源
+       */
+      'common.userApiOnlineListAutoUpdate': boolean
+
+      /**
        * 总是保留状态栏高度
        */
       'common.alwaysKeepStatusbarHeight': boolean
