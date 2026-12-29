@@ -9,6 +9,7 @@ import initSync from './sync'
 import initCommonState from './common'
 import { initDeeplink } from './deeplink'
 import { setApiSource } from '@/core/apiSource'
+import { initUserApiSourceListAutoUpdate } from '@/core/userApiSourceList'
 import commonActions from '@/store/common/action'
 import settingState from '@/store/setting/state'
 import { checkUpdate } from '@/core/version'
@@ -50,6 +51,8 @@ export default async() => {
 
   setApiSource(setting['common.apiSource'])
   bootLog('Api inited.')
+
+  initUserApiSourceListAutoUpdate(setting)
 
   registerPlaybackService()
   bootLog('Playback Service Registered.')
