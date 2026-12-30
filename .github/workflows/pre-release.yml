@@ -119,6 +119,7 @@ jobs:
           body_path: ./changeLog.md
           prerelease: true
           draft: false
+          name: ${{ github.event.repository.name }}-${{ env.SHORT_SHA }}
           tag_name: pre-${{ env.SHORT_SHA }}
           files: |
             artifacts/*.apk
