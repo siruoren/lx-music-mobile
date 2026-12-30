@@ -10,6 +10,10 @@ concurrency:
   group: pre-release-${{ github.ref }}
   cancel-in-progress: true
 
+# 创建 release / tag 需要 contents 写权限；未配置 RELEASE_TOKEN 时使用内置 GITHUB_TOKEN
+permissions:
+  contents: write
+
 jobs:
   Android:
     name: Android
@@ -88,8 +92,12 @@ jobs:
           echo "SHORT_SHA=$SHORT_SHA" >> $GITHUB_ENV
 
           # 上一个正式版 release 的 tag（非草稿、非预发布）；没有正式版时为空
+          AUTH_HEADER=()
+          if [ -n "$RELEASE_TOKEN" ]; then
+            AUTH_HEADER=(-H "Authorization: Bearer $RELEASE_TOKEN")
+          fi
           TAG=$(curl -sf \
-            -H "Authorization: Bearer $RELEASE_TOKEN" \
+            "${AUTH_HEADER[@]}" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/releases?per_page=100" \
             | jq -r '[.[] | select(.draft == false and .prerelease == false)] | first | .tag_name // empty')
